@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход</title>
+</head>
+<body>
+  <h2>Вход в аккаунт</h2>
+  <form id="loginForm">
+    <label>Email: <input type="email" id="email" required></label><br><br>
+    <label>Пароль: <input type="password" id="password" required minlength="6"></label><br><br>
+    <button type="submit">Войти</button>
+  </form>
+  <div id="message" style="margin-top: 10px; font-weight: bold;"></div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      let msg = '';
+      let isValid = true;
+
+      if (!email.includes('@')) {
+        msg = 'Неверный email';
+        isValid = false;
+      } else if (password.length < 6) {
+        msg = 'Пароль должен быть не короче 6 символов';
+        isValid = false;
+      } else if (password === '123456') {
+        msg = 'Слабый пароль';
+        isValid = false;
+      } else if (email === 'test@example.com' && password === 'password123') {
+        msg = 'Вход выполнен!';
+      } else {
+        msg = 'Неверный логин или пароль';
+        isValid = false;
+      }
+
+      document.getElementById('message').textContent = msg;
+      if (isValid) {
+        document.getElementById('message').style.color = 'green';
+      } else {
+        document.getElementById('message').style.color = 'red';
+      }
+    });
+  </script>
+</body>
+</html>
